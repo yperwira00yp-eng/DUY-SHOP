@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fish It Market</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+    }@media (max-width: 600px) {
+  header h1 {
+    font-size: 22px;
+  }
+  header p {
+    font-size: 14px;
+  }
+  .container {
+    padding: 12px;
+  }
+  .card {
+    padding: 12px;
+  }
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    margin-bottom: 12px;
+    background: #020617;
+    border-radius: 10px;
+    padding: 10px;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+  td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #38bdf8;
+  }
+}
+header {
+  background: #020617;
+  padding: 16px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  color: #38bdf8;
+}
+.container {
+  padding: 16px;
+  max-width: 900px;
+  margin: auto;
+}
+.card {
+  background: #020617;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.card h2 {
+  margin-top: 0;
+  color: #22c55e;
+}
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  margin-top: 12px;
+  padding: 10px;
+  width: 100%;
+  background: #38bdf8;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  background: #0ea5e9;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+th, td {
+  border-bottom: 1px solid #1e293b;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  color: #38bdf8;
+}
+.total {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #facc15;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎣 Duy Store</h1>
+    <p>Web sederhana buat jualan ikan hasil mancing</p>
+  </header>  <div class="container">
+    <div class="card">
+      <h2>Tambah Ikan</h2>
+      <label>Nama Ikan</label>
+      <input type="text" id="fishName" placeholder="Contoh: Shadowfin" /><label>Jumlah</label>
+  <input type="number" id="fishQty" placeholder="Contoh: 3" />
+
+  <label>Harga per Ikan</label>
+  <input type="number" id="fishPrice" placeholder="Contoh: 42000" />
+
+  <button onclick="addFish()">Tambah ke Daftar</button>
+</div>
+
+<div class="card">
+  <h2>Daftar Jualan</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Ikan</th>
+        <th>Qty</th>
+        <th>Harga</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="fishList"></tbody>
+  </table>
+  <div class="total" id="grandTotal">Total: 0</div>
+</div>
+
+  </div>  <script>
+    let totalAll = 0;
+
+    function addFish() {
+      const name = document.getElementById('fishName').value;
+      const qty = parseInt(document.getElementById('fishQty').value);
+      const price = parseInt(document.getElementById('fishPrice').value);
+
+      if (!name || !qty || !price) {
+        alert('Isi semua data ikan!');
+        return;
+      }
+
+      const total = qty * price;
+      totalAll += total;
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+  <td data-label="Ikan">${name}</td>
+  <td data-label="Qty">${qty}</td>
+  <td data-label="Harga">${price.toLocaleString()}</td>
+  <td data-label="Total">${total.toLocaleString()}</td>
+`;
+      document.getElementById('fishList').appendChild(row);
+      document.getElementById('grandTotal').innerText = `Total: ${totalAll.toLocaleString()}`;
+
+      document.getElementById('fishName').value = '';
+      document.getElementById('fishQty').value = '';
+      document.getElementById('fishPrice').value = '';
+    }
+  </script></body>
+</html>
